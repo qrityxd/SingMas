@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -18,8 +19,29 @@ import java.util.Locale;
 
 public class SongAdapter extends ArrayAdapter<Song> {
 
+    private int expandedPosition = -1;
+    private int playingPosition = -1;
+    private final PreviewPlayer previewPlayer = new PreviewPlayer();
+
     public SongAdapter(@NonNull Context context, @NonNull List<Song> songs) {
         super(context, 0, songs);
+    }
+
+    public void setExpandedPosition(int position) {
+        if (expandedPosition == position) {
+            expandedPosition = -1;
+            if (playingPosition == position) {
+                previewPlayer.stop();
+                playingPosition = -1;
+            }
+        } else {
+            expandedPosition = position;
+            if (playingPosition != -1 && playingPosition != position) {
+                previewPlayer.stop();
+                playingPosition = -1;
+            }
+        }
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -27,12 +49,17 @@ public class SongAdapter extends ArrayAdapter<Song> {
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         View itemView = (convertView != null) ? convertView : LayoutInflater.from(getContext()).inflate(R.layout.list_item, parent, false);
 
+        itemView.setOnClickListener(v -> setExpandedPosition(position));
+
         Song song = getItem(position);
         if (song != null) {
             TextView titleView = itemView.findViewById(R.id.song_title);
             TextView metaView = itemView.findViewById(R.id.song_meta);
             TextView priceView = itemView.findViewById(R.id.song_price);
             ImageView coverView = itemView.findViewById(R.id.song_cover);
+            ImageView playView = itemView.findViewById(R.id.song_play);
+            ImageView stopView = itemView.findViewById(R.id.song_stop);
+            Button addCartButton = itemView.findViewById(R.id.song_addCart);
 
             titleView.setText(song.title);
             metaView.setText(String.format("%s • %s", song.artist, song.category));
@@ -44,6 +71,58 @@ public class SongAdapter extends ArrayAdapter<Song> {
             } else {
                 coverView.setImageResource(R.drawable.cover_placeholder);
             }
+
+            boolean isExpanded = (position == expandedPosition);
+            boolean isPlaying = (position == playingPosition);
+
+            if (isExpanded) {
+                coverView.setVisibility(View.GONE);
+                priceView.setVisibility(View.GONE);
+                addCartButton.setVisibility(View.VISIBLE);
+
+                if (isPlaying) {
+                    playView.setVisibility(View.GONE);
+                    stopView.setVisibility(View.VISIBLE);
+                } else {
+                    playView.setVisibility(View.VISIBLE);
+                    stopView.setVisibility(View.GONE);
+                }
+            } else {
+                coverView.setVisibility(View.VISIBLE);
+                priceView.setVisibility(View.VISIBLE);
+                addCartButton.setVisibility(View.GONE);
+                playView.setVisibility(View.GONE);
+                stopView.setVisibility(View.GONE);
+            }
+
+            playView.setOnClickListener(v -> {
+                playingPosition = position;
+                previewPlayer.play(getContext(), "sample-10s.mp3", new PreviewPlayer.OnStateChangedListener() {
+                    @Override
+                    public void onPlaying() {
+                        notifyDataSetChanged();
+                    }
+
+                    @Override
+                    public void onStopped() {
+                        if (playingPosition == position) {
+                            playingPosition = -1;
+                        }
+                        notifyDataSetChanged();
+                    }
+                });
+            });
+
+            stopView.setOnClickListener(v -> {
+                previewPlayer.stop();
+                playingPosition = -1;
+                notifyDataSetChanged();
+            });
+
+            addCartButton.setOnClickListener(v -> {
+                CartManager.getInstance().addSong(song);
+                android.widget.Toast.makeText(getContext(), "Dodano do koszyka: " + song.title, android.widget.Toast.LENGTH_SHORT).show();
+            });
         }
         return itemView;
     }
