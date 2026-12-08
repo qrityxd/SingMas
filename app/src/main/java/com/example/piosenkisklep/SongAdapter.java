@@ -45,7 +45,6 @@ public class SongAdapter extends ArrayAdapter<Song> {
                 coverView.setImageResource(R.drawable.cover_placeholder);
             }
         }
-
         return itemView;
     }
 

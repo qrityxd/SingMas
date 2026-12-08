@@ -12,13 +12,29 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="51dp">
-
-        <ImageView
-            android:id="@+id/song_cover"
+        <RelativeLayout
             android:layout_width="51dp"
             android:layout_height="51dp"
-            android:layout_marginRight="12dp"
-            android:src="@drawable/cover_placeholder"/>
+            android:layout_marginRight="12dp">
+            <ImageView
+                android:id="@+id/song_cover"
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:src="@drawable/cover_placeholder" />
+            <ImageView
+                android:id="@+id/song_play"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/play"
+                android:visibility="gone"/>
+            <ImageView
+                android:id="@+id/song_stop"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/pause"
+                android:visibility="gone"/>
+        </RelativeLayout>
+
 
         <RelativeLayout
             android:layout_width="wrap_content"
@@ -49,23 +65,15 @@
                 android:layout_centerVertical="true"
                 android:text="0,00 zł"
                 android:textColor="@color/coffee"/>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone">
-                <Button
-                    android:id="@+id/song_addCart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Dodaj Do Koszyka"/>
 
-                <Button
-                    android:id="@+id/song_Preview"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Podgląd"
-                    android:layout_alignParentEnd="true"/>
-            </LinearLayout>
+            <Button
+                android:id="@+id/song_addCart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dodaj Do Koszyka"
+                android:backgroundTint="@color/red"
+                android:layout_alignParentEnd="true"
+                android:visibility="gone"/>
         </RelativeLayout>
     </LinearLayout>
 </LinearLayout>
