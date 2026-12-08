@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="120dp"
+
+    android:orientation="horizontal">
+    <TextView
+        android:layout_width="120dp"
+        android:layout_height="match_parent"
+        android:text="🎄"
+        android:textSize="96dp"
+        android:textAlignment="center"
+        android:background="@color/red"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/green"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="75dp"
+            android:fontFamily="@font/adlam_display"
+            android:text="SingMas"
+            android:textAlignment="center"
+            android:textColor="@color/red"
+            android:textSize="55dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:background="@color/green2"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="7dp">
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/red"
+                android:text="Sklep"
+                android:textSize="15dp"
+                android:id="@+id/tool_shopBtn"/>
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/red"
+                android:text="Koszyk"
+                android:textSize="15dp"
+                android:id="@+id/tool_cartBtn"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
