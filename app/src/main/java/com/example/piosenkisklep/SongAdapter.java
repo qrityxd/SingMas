@@ -97,7 +97,7 @@ public class SongAdapter extends ArrayAdapter<Song> {
 
             playView.setOnClickListener(v -> {
                 playingPosition = position;
-                previewPlayer.play(getContext(), "sample-10s.mp3", new PreviewPlayer.OnStateChangedListener() {
+                previewPlayer.play(getContext(), song.audioFile, new PreviewPlayer.OnStateChangedListener() {
                     @Override
                     public void onPlaying() {
                         notifyDataSetChanged();
