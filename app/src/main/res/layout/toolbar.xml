@@ -35,23 +35,21 @@
             android:paddingHorizontal="7dp">
 
             <Button
+                style="@style/tool_Button"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/red"
                 android:text="Sklep"
-                android:textSize="15dp"
                 android:id="@+id/tool_shopBtn"/>
 
             <Button
+                style="@style/tool_Button"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/red"
                 android:text="Koszyk"
-                android:textSize="15dp"
                 android:id="@+id/tool_cartBtn"/>
         </LinearLayout>
     </LinearLayout>

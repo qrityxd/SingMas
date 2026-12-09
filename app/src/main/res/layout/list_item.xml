@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Dodaj Do Koszyka"
-                android:backgroundTint="@color/red"
+                style="@style/tool_Button"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:visibility="gone"/>
